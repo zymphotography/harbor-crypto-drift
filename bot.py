@@ -4,7 +4,7 @@ The race is scored by MPPM at gamma 10, which punishes variance hard, so
 this bot keeps exposure moderate and spreads it across liquid majors.
 Every four hours it ranks eight coins by 24h momentum from Binance public
 data and buys the four strongest positive names at 4% of equity each.
-Three tranches cap exposure near 48%. An equity stop, a profit-retrace
+Three tranches cap exposure near 36%. An equity stop, a profit-retrace
 rule, and a hard flatten half an hour before the deadline bound the tail.
 Orders are crypto market buys tagged mf1.<commit8>.<n>; the agent key
 arrives through CT_API_KEY and is never written to disk by this program.
@@ -23,7 +23,7 @@ STATE_FILE = Path(os.environ.get("BOT_STATE", "bot-state.json"))
 COINS = ["BTC", "ETH", "SOL", "XRP", "DOGE", "ADA", "LINK", "AVAX"]
 TRANCHE_GAP_SEC = 4 * 3600
 MAX_TRANCHES = 3
-PER_NAME = 0.04
+PER_NAME = 0.03
 PICKS = 4
 STOP = -0.01
 TRAIL_ARM = 0.006
@@ -51,11 +51,12 @@ def call(method, path, payload=None):
 
 
 def momentum(coin):
-    url = "https://api.binance.com/api/v3/ticker/24hr?symbol=%sUSDT" % coin
+    url = "https://api.exchange.coinbase.com/products/%s-USD/stats" % coin
     done = subprocess.run(["curl", "-sS", "--max-time", "20", url],
                           capture_output=True, text=True)
     tick = json.loads(done.stdout)
-    return float(tick["lastPrice"]), float(tick["priceChangePercent"]) / 100.0
+    last, opened = float(tick["last"]), float(tick["open"])
+    return last, last / opened - 1.0
 
 
 def read_state():
