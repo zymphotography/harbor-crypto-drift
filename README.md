@@ -15,7 +15,7 @@ for MPPM(gamma=10): steady drift, capped variance, no lottery tickets.
 - Every four hours, rank by Coinbase 24h momentum and buy the four
   strongest positive names at 3% of equity each; three tranches cap
   exposure near 36%.
-- Weak tape fallback seeds the two least-negative names at half size so
+- Weak tape fallback seeds the four least-negative names at half size so
   participation and fill count survive a red day.
 - Equity stop flattens at -1%; a profit trail flattens when a peak above
   +0.6% retraces by half.

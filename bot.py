@@ -101,8 +101,8 @@ def buy_tranche(state):
     ranked.sort(reverse=True)
     chosen = [row for row in ranked if row[0] > 0][:PICKS]
     size = PER_NAME
-    if len(chosen) < 2:
-        chosen = ranked[:2]
+    if len(chosen) < PICKS:
+        chosen = ranked[:PICKS]
         size = PER_NAME / 2
     for drift, coin, price in chosen:
         try:
